@@ -1,0 +1,61 @@
+---
+export const prerender = true;
+
+import Base from "../../layouts/Base.astro";
+import { staticLocaleParams, localeFromParam, getDictionary, localePath } from "../../i18n";
+import { site } from "../../config/site";
+
+export function getStaticPaths() {
+  return staticLocaleParams;
+}
+
+const locale = localeFromParam(Astro.params.locale)!;
+const t = getDictionary(locale);
+---
+<Base locale={locale} path="contact" title={t.contact.label} description={t.contact.intro}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="label">{t.contact.label}</p>
+      <h1>{t.contact.title}</h1>
+      <p class="lead">{t.contact.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="info-list reveal">
+        <div class="info-item">
+          <h4>{t.contact.address}</h4>
+          <p>{site.address}<br />{site.city}, {site.country}</p>
+        </div>
+        <div class="info-item">
+          <h4>{t.contact.phone}</h4>
+          <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        </div>
+        <div class="info-item">
+          <h4>{t.contact.email}</h4>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+        <div class="info-item">
+          <h4>{t.contact.hours}</h4>
+          <p>{t.contact.hoursValue}</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem">
+          <a class="btn" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">{t.contact.whatsapp} <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href={localePath(locale, "register")}>{t.nav.register}</a>
+        </div>
+      </div>
+
+      <div class="reveal" style="--d:.1s">
+        {site.mapEmbed ? (
+          <iframe class="map" title="Map" src={site.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        ) : (
+          <div class="map" style="display:grid;place-content:center;text-align:center;padding:2rem;color:var(--muted)">
+            <b style="font-family:var(--font-serif);font-size:2rem;color:var(--ink)">{site.city}</b>
+            <span>{site.country}</span>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

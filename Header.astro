@@ -1,0 +1,78 @@
+---
+import LogoMark from "./LogoMark.astro";
+import { getDictionary, locales, localeLabels, localePath, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  /** Current page path without locale, e.g. "" or "courses" */
+  path: string;
+}
+const { locale, path } = Astro.props;
+const t = getDictionary(locale);
+
+const links = [
+  { key: "home", href: localePath(locale, ""), path: "" },
+  { key: "courses", href: localePath(locale, "courses"), path: "courses" },
+  { key: "services", href: localePath(locale, "services"), path: "services" },
+  { key: "about", href: localePath(locale, "about"), path: "about" },
+  { key: "contact", href: localePath(locale, "contact"), path: "contact" },
+] as const;
+
+const registerHref = localePath(locale, "register");
+---
+<header class="site-header" id="site-header">
+  <div class="container">
+    <a class="brand" href={localePath(locale, "")} aria-label={t.meta.siteName}>
+      <LogoMark />
+      <span class="brand-text">
+        <strong>Deutsch</strong>
+        <span>Sprachschule</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Main">
+      {links.map((l) => (
+        <a class="nav-link" href={l.href} aria-current={l.path === path ? "page" : undefined}>
+          {t.nav[l.key]}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <details class="lang">
+        <summary aria-label={t.nav.language}>{localeLabels[locale].short}</summary>
+        <ul>
+          {locales.map((l) => (
+            <li>
+              <a href={localePath(l, path)} hreflang={l} lang={localeLabels[l].htmlLang} aria-current={l === locale ? "true" : undefined}>
+                {localeLabels[l].name} <b>{localeLabels[l].short}</b>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <a class="btn" href={registerHref}>{t.nav.register}</a>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-label={t.nav.menu} aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    {links.map((l, i) => (
+      <a href={l.href}>
+        {t.nav[l.key]} <small>0{i + 1}</small>
+      </a>
+    ))}
+  </nav>
+  <div class="mobile-langs" aria-label={t.nav.language}>
+    {locales.map((l) => (
+      <a href={localePath(l, path)} hreflang={l} aria-current={l === locale ? "true" : undefined}>
+        {localeLabels[l].short} · {localeLabels[l].name}
+      </a>
+    ))}
+  </div>
+  <a class="btn" href={registerHref}>{t.nav.register} <span class="arrow">→</span></a>
+</div>

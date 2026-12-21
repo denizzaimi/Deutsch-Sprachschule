@@ -1,0 +1,117 @@
+---
+export const prerender = false;
+
+import Admin from "../../layouts/Admin.astro";
+import { listCourses, listRegistrations, registrationCounts, STATUSES } from "../../lib/db";
+
+const sp = Astro.url.searchParams;
+const filter = {
+  status: sp.get("status") ?? "",
+  course: sp.get("course") ?? "",
+  q: sp.get("q") ?? "",
+};
+
+const [rows, counts, courses] = await Promise.all([listRegistrations(filter), registrationCounts(), listCourses()]);
+
+const back = `${Astro.url.pathname}${Astro.url.search}`;
+const exportQuery = new URLSearchParams(Object.entries(filter).filter(([, v]) => v)).toString();
+
+function fmt(d: string): string {
+  const date = new Date(d.replace(" ", "T") + "Z");
+  return date.toLocaleString("en-GB", { timeZone: "Europe/Skopje", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+function waNumber(phone: string): string {
+  return phone.replace(/[^\d]/g, "").replace(/^00/, "").replace(/^0/, "389");
+}
+const statusLabel: Record<string, string> = { new: "New", contacted: "Contacted", enrolled: "Enrolled", cancelled: "Cancelled" };
+---
+<Admin title="Registrations" active="registrations">
+  <main>
+    <div class="page-title">
+      <h1>Registrations</h1>
+      <a class="btn btn--ghost" href={`/api/admin/export${exportQuery ? `?${exportQuery}` : ""}`}>Export CSV</a>
+    </div>
+
+    <div class="stats">
+      <a class="stat" href="/admin" aria-current={!filter.status ? "true" : undefined}><b>{counts.all}</b><span>All</span></a>
+      {STATUSES.map((s) => (
+        <a class={`stat ${s}`} href={`/admin?status=${s}`} aria-current={filter.status === s ? "true" : undefined}>
+          <b>{counts[s] ?? 0}</b><span>{statusLabel[s]}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="panel">
+      <form class="filters" method="get" action="/admin">
+        <input class="input" type="search" name="q" value={filter.q} placeholder="Search name, email, phone, course…" />
+        <select class="select" name="status" aria-label="Status">
+          <option value="">All statuses</option>
+          {STATUSES.map((s) => <option value={s} selected={filter.status === s}>{statusLabel[s]}</option>)}
+        </select>
+        <select class="select" name="course" aria-label="Course">
+          <option value="">All courses</option>
+          <option value="none" selected={filter.course === "none"}>No course chosen</option>
+          {courses.map((c) => <option value={String(c.id)} selected={filter.course === String(c.id)}>{c.kind} · {c.level} (#{c.id})</option>)}
+        </select>
+        <button class="btn" type="submit">Filter</button>
+        {(filter.q || filter.status || filter.course) && <a class="btn btn--ghost" href="/admin">Reset</a>}
+      </form>
+
+      {rows.length === 0 ? (
+        <div class="empty">No registrations found.</div>
+      ) : (
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Person</th>
+                <th>Course</th>
+                <th>Message</th>
+                <th>Status &amp; notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr>
+                  <td><small>#{r.id}</small><br />{fmt(r.created_at)}<br /><small>{r.locale.toUpperCase()}</small></td>
+                  <td>
+                    <div class="name">{r.full_name}</div>
+                    <a href={`mailto:${r.email}`}>{r.email}</a><br />
+                    <a href={`tel:${r.phone}`}>{r.phone}</a>
+                    {" · "}<a href={`https://wa.me/${waNumber(r.phone)}`} target="_blank" rel="noopener">WhatsApp</a>
+                  </td>
+                  <td>{r.course_label || <small>Not sure / any</small>}</td>
+                  <td class="msg">{r.message || <small>—</small>}</td>
+                  <td>
+                    <form class="row-form" method="post" action="/api/admin/registration">
+                      <input type="hidden" name="id" value={r.id} />
+                      <input type="hidden" name="back" value={back} />
+                      <span class={`badge ${r.status}`}>{statusLabel[r.status] ?? r.status}</span>
+                      <select class="select" name="status" aria-label="Status">
+                        {STATUSES.map((s) => <option value={s} selected={r.status === s}>{statusLabel[s]}</option>)}
+                      </select>
+                      <textarea class="textarea" name="notes" placeholder="Internal notes" maxlength="2000">{r.notes}</textarea>
+                      <div class="row-actions">
+                        <button class="btn btn--sm" type="submit" name="intent" value="save">Save</button>
+                        <button class="btn btn--sm btn--danger" type="submit" name="intent" value="delete" data-confirm="Delete this registration permanently?">Delete</button>
+                      </div>
+                    </form>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <div class="count">{rows.length} shown</div>
+    </div>
+  </main>
+
+  <script is:inline>
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-confirm]");
+      if (b && !confirm(b.getAttribute("data-confirm"))) e.preventDefault();
+    });
+  </script>
+</Admin>

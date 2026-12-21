@@ -1,0 +1,64 @@
+---
+export const prerender = true;
+
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { staticLocaleParams, localeFromParam, getDictionary } from "../../i18n";
+import { site } from "../../config/site";
+
+export function getStaticPaths() {
+  return staticLocaleParams;
+}
+
+const locale = localeFromParam(Astro.params.locale)!;
+const t = getDictionary(locale);
+---
+<Base locale={locale} path="about" title={t.about.label} description={t.about.intro}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="label">{t.about.label}</p>
+      <h1>{t.about.title}</h1>
+      <p class="lead">{t.about.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="label">{t.about.storyTitle}</p>
+        <h2 class="display">{site.founded}</h2>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        {t.about.story.map((p) => <p class="lead">{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">{t.about.valuesTitle}</p>
+      </div>
+      <div class="grid grid--3">
+        {t.about.values.map((v, i) => (
+          <div class="card reveal" style={`--d:${i * 0.08}s`}>
+            <span class="card-num">0{i + 1}</span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">{t.about.teamTitle}</p>
+        <h2 class="display">{t.about.teamText}</h2>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</Base>

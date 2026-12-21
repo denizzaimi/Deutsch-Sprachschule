@@ -1,0 +1,19 @@
+---
+import { getDictionary, localePath, type Locale } from "../i18n";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+<section class="cta-band">
+  <div class="container">
+    <div class="reveal">
+      <h2>{t.cta.title}</h2>
+      <p>{t.cta.text}</p>
+    </div>
+    <div class="cta-action reveal" style="--d:.1s">
+      <a class="btn btn--light" href={localePath(locale, "register")}>{t.cta.button} <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>

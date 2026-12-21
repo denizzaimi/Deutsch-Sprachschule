@@ -1,0 +1,86 @@
+---
+export const prerender = false;
+
+import Admin from "../../layouts/Admin.astro";
+import { COURSE_KINDS, listCourses, seatsLeft } from "../../lib/db";
+import { en } from "../../i18n/en";
+
+const courses = await listCourses();
+const error = Astro.url.searchParams.get("error");
+const kindName = (k: string) => (en.courses.kinds as Record<string, { title: string }>)[k]?.title ?? k;
+---
+<Admin title="Courses" active="courses">
+  <main>
+    <div class="page-title">
+      <h1>Courses</h1>
+    </div>
+
+    {error && <div class="alert" role="alert">Could not save: check that type and level are filled in.</div>}
+
+    <datalist id="levels">
+      {["A1", "A2", "B1", "B2", "C1", "C2", "A1–A2", "A2–B1", "B1–B2", "All levels"].map((l) => <option value={l} />)}
+    </datalist>
+
+    <div class="panel" style="margin-bottom:1.5rem">
+      <h2 class="section-title">Add a course</h2>
+      <form class="course-form" method="post" action="/api/admin/course">
+        <input type="hidden" name="intent" value="create" />
+        <label>Type
+          <select class="select" name="kind" required>
+            {COURSE_KINDS.map((k) => <option value={k}>{kindName(k)}</option>)}
+          </select>
+        </label>
+        <label>Level <input class="input" name="level" list="levels" maxlength="12" placeholder="A1" required /></label>
+        <label>Schedule <input class="input" name="schedule" maxlength="80" placeholder="Mon & Wed 18:00 – 19:30" /></label>
+        <label>Start <input class="input" name="start_date" maxlength="40" placeholder="e.g. 12 Jan 2027" /></label>
+        <label>Price <input class="input" name="price" maxlength="60" placeholder="e.g. 3.500 MKD / month" /></label>
+        <label>Seats <input class="input" name="seats" type="number" min="0" max="1000" placeholder="blank = unlimited" /></label>
+        <label>Order <input class="input" name="sort" type="number" value="0" /></label>
+        <label class="checkline"><input type="checkbox" name="is_open" checked /> Open for registration</label>
+        <div><button class="btn" type="submit">Add course</button></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">All courses ({courses.length})</h2>
+      {courses.length === 0 && <div class="empty">No courses yet. Add one above.</div>}
+      {courses.map((c) => {
+        const left = seatsLeft(c);
+        return (
+          <form class="course-form" method="post" action="/api/admin/course">
+            <input type="hidden" name="id" value={c.id} />
+            <label>Type
+              <select class="select" name="kind">
+                {COURSE_KINDS.map((k) => <option value={k} selected={c.kind === k}>{kindName(k)}</option>)}
+              </select>
+            </label>
+            <label>Level <input class="input" name="level" list="levels" maxlength="12" value={c.level} required /></label>
+            <label>Schedule <input class="input" name="schedule" maxlength="80" value={c.schedule} /></label>
+            <label>Start <input class="input" name="start_date" maxlength="40" value={c.start_date} /></label>
+            <label>Price <input class="input" name="price" maxlength="60" value={c.price} /></label>
+            <label>Seats <input class="input" name="seats" type="number" min="0" max="1000" value={c.seats ?? ""} placeholder="unlimited" /></label>
+            <label>Order <input class="input" name="sort" type="number" value={c.sort} /></label>
+            <label class="checkline"><input type="checkbox" name="is_open" checked={c.is_open === 1} /> Open</label>
+            <div class="course-meta">
+              <span>
+                #{c.id} · {c.taken} registered{left !== null ? ` · ${left} seats left` : ""}
+                {" · "}<a href={`/admin?course=${c.id}`}>View registrations</a>
+              </span>
+              <span class="row-actions">
+                <button class="btn btn--sm" type="submit" name="intent" value="update">Save</button>
+                <button class="btn btn--sm btn--danger" type="submit" name="intent" value="delete" data-confirm="Delete this course? Existing registrations are kept.">Delete</button>
+              </span>
+            </div>
+          </form>
+        );
+      })}
+    </div>
+  </main>
+
+  <script is:inline>
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-confirm]");
+      if (b && !confirm(b.getAttribute("data-confirm"))) e.preventDefault();
+    });
+  </script>
+</Admin>
