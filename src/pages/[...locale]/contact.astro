@@ -30,7 +30,7 @@ const t = getDictionary(locale);
         </div>
         <div class="info-item">
           <h4>{t.contact.phone}</h4>
-          <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+          {site.phones.map((phone) => <div><a href={`tel:${phone.href}`}>{phone.number}</a></div>)}
         </div>
         <div class="info-item">
           <h4>{t.contact.email}</h4>
