@@ -1,0 +1,42 @@
+---
+import "../styles/admin.css";
+import LogoMark from "../components/LogoMark.astro";
+
+interface Props {
+  title: string;
+  active?: "registrations" | "courses";
+  bare?: boolean;
+}
+const { title, active, bare = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · Admin</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  </head>
+  <body>
+    {!bare && (
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="/admin"><LogoMark /> Deutsch Sprachschule · Admin</a>
+          <nav aria-label="Admin">
+            <a href="/admin" aria-current={active === "registrations" ? "page" : undefined}>Registrations</a>
+            <a href="/admin/courses" aria-current={active === "courses" ? "page" : undefined}>Courses</a>
+          </nav>
+          <a class="site-link" href="/" target="_blank" rel="noopener">View website ↗</a>
+          <form method="post" action="/api/admin/logout">
+            <button class="btn btn--ghost btn--sm" style="color:#fff;border-color:rgba(255,255,255,.4)" type="submit">Log out</button>
+          </form>
+        </div>
+      </header>
+    )}
+    <slot />
+  </body>
+</html>

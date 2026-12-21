@@ -1,0 +1,15 @@
+---
+export const prerender = true;
+import Base from "../layouts/Base.astro";
+import { getDictionary } from "../i18n";
+
+const t = getDictionary("en");
+---
+<Base locale="en" path="" title={t.notFound.title} noindex>
+  <section class="center-page">
+    <p class="label" style="justify-self:center">404</p>
+    <h1>{t.notFound.title}</h1>
+    <p class="lead" style="margin-inline:auto">{t.notFound.text}</p>
+    <p><a class="btn" href="/">{t.notFound.button} <span class="arrow">→</span></a></p>
+  </section>
+</Base>
