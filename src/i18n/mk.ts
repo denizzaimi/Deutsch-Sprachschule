@@ -138,7 +138,18 @@ export const mk: Dictionary = {
     ],
     teamTitle: "Нашиот тим",
     teamText: "Овде ќе ги претставиме нашите наставници и вработени.",
-  },
+    gallery: {
+      label: "Galerija",
+      title: "Momenti od zivotot vo Deutsch Sprachschule.",
+      intro: "Momenti od nasite nastani i kursevi.",
+      items: [
+        { alt: "Pretstavnik na Deutsch Sprachschule prima priznanie na univerzitetski karieren panair", title: "Na karierniot panair", text: "Nasata ekipa ucestvuva na lokalen karieren panair i slavi posebno priznanie." },
+        { alt: "Timot na Deutsch Sprachschule na svojot informativen stand na panair", title: "Zapoznajte ne na panair", text: "Gi informirame posetitelite za nasite kursevi po germanski jazik i moznostite za ucenje." },
+        { alt: "Mladi ucenici gi prezentiraat svoite proekti po germanski pred skolata", title: "Mladi ucenici vo akcija", text: "Ucenicite gi prezentiraat svoite licni proekti na germanski jazik pred skolata." },
+        { alt: "Deca gi drzat svoite proekti od kursot po germanski vo ucilnica", title: "Ucime zaedno", text: "Vesel moment vo koj mladite ucenici gi spodeluvaat svoite raboti od casot." },
+        { alt: "Ucesnicki na kurs po germanski za vozrasni gi drzat svoite sertifikati", title: "Uspeh na kursot", text: "Go slavimo napredokot i posvetenosta na nasite ucesnici." },
+      ],
+    },  },
   contact: {
     label: "Контакт",
     title: "Да разговараме.",

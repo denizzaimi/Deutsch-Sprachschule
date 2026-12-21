@@ -138,6 +138,18 @@ export const sq: Dictionary = {
     ],
     teamTitle: "Ekipi ynë",
     teamText: "Mësimdhënësit dhe stafi ynë do të prezantohen këtu.",
+    gallery: {
+      label: "Galeria",
+      title: "Një vështrim në jetën e Deutsch Sprachschule.",
+      intro: "Momente nga aktivitetet dhe kurset tona.",
+      items: [
+        { alt: "Përfaqësues i stafit të Deutsch Sprachschule duke pranuar mirënjohje në panairin universitar", title: "Në panairin e karrierës", text: "Ekipi ynë merr pjesë në një panair lokal të karrierës dhe feston një moment vlerësimi." },
+        { alt: "Ekipi i Deutsch Sprachschule në stendën e vet gjatë panairit", title: "Takohuni me ne në panair", text: "Duke ndarë me vizitorët informacione për kurset tona të gjermanishtes dhe mundësitë e të nxënit." },
+        { alt: "Nxënës të rinj prezantojnë projektet e tyre në gjermanisht para shkollës", title: "Nxënësit e rinj në veprim", text: "Nxënësit prezantojnë projektet e tyre personale në gjuhën gjermane pranë shkollës." },
+        { alt: "Fëmijë mbajnë projektet e kursit të gjermanishtes në klasë", title: "Mësojmë së bashku", text: "Një çast i gëzueshëm ku nxënësit e rinj ndajnë punimet e krijuara në klasë." },
+        { alt: "Pjesëmarrëse të kursit të gjermanishtes për të rritur mbajnë certifikatat", title: "Arritjet në kurs", text: "Festojmë përparimin dhe përkushtimin e pjesëmarrësve në kurset tona të gjermanishtes." },
+      ],
+    },
   },
   contact: {
     label: "Kontakti",

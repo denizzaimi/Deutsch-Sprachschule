@@ -139,6 +139,18 @@ export const en = {
     ],
     teamTitle: "Our team",
     teamText: "Our teachers and staff will be introduced here.",
+    gallery: {
+      label: "Gallery",
+      title: "A look at life at Deutsch Sprachschule.",
+      intro: "Moments from our community events and courses.",
+      items: [
+        { alt: "Deutsch Sprachschule staff member receiving recognition at a university career fair", title: "At the career fair", text: "Our team taking part in a local career fair and celebrating a moment of recognition." },
+        { alt: "Deutsch Sprachschule team at their information stand during a fair", title: "Meet us at the fair", text: "Sharing information about our German courses and learning opportunities with visitors." },
+        { alt: "Young learners showing their German course profile projects outside the school", title: "Young learners in action", text: "Students presenting their German-language profile projects at the school." },
+        { alt: "Children holding German course projects together in the classroom", title: "Learning together", text: "A cheerful group moment as young learners share the work they created in class." },
+        { alt: "Adult German course participants holding their course certificates", title: "Course achievements", text: "Celebrating the progress and dedication of our German course participants." },
+      ],
+    },
   },
   contact: {
     label: "Contact",

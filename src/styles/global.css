@@ -482,6 +482,36 @@ h4 {
   gap: 1.5rem;
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+}
+.gallery-card {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.gallery-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.gallery-card figcaption {
+  padding: 1.25rem 1.4rem 1.5rem;
+}
+.gallery-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+.gallery-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
 @media (min-width: 900px) {
   .section-head--split {
     grid-template-columns: 1.4fr 1fr;

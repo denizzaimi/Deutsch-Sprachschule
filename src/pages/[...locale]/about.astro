@@ -12,6 +12,14 @@ export function getStaticPaths() {
 
 const locale = localeFromParam(Astro.params.locale)!;
 const t = getDictionary(locale);
+
+const galleryImages = [
+  { src: "/images/gallery/staff-panair-award.jpg", alt: t.about.gallery.items[0].alt, title: t.about.gallery.items[0].title, text: t.about.gallery.items[0].text },
+  { src: "/images/gallery/staff-panair-stand.jpg", alt: t.about.gallery.items[1].alt, title: t.about.gallery.items[1].title, text: t.about.gallery.items[1].text },
+  { src: "/images/gallery/kids-course-outdoors.jpg", alt: t.about.gallery.items[2].alt, title: t.about.gallery.items[2].title, text: t.about.gallery.items[2].text },
+  { src: "/images/gallery/kids-course-class.jpg", alt: t.about.gallery.items[3].alt, title: t.about.gallery.items[3].title, text: t.about.gallery.items[3].text },
+  { src: "/images/gallery/course-certificates.jpg", alt: t.about.gallery.items[4].alt, title: t.about.gallery.items[4].title, text: t.about.gallery.items[4].text },
+];
 ---
 <Base locale={locale} path="about" title={t.about.label} description={t.about.intro}>
   <section class="page-hero">
@@ -56,6 +64,27 @@ const t = getDictionary(locale);
       <div class="section-head reveal">
         <p class="label">{t.about.teamTitle}</p>
         <h2 class="display">{t.about.teamText}</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint gallery-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">{t.about.gallery.label}</p>
+        <h2 class="display">{t.about.gallery.title}</h2>
+        <p class="lead">{t.about.gallery.intro}</p>
+      </div>
+      <div class="gallery-grid">
+        {galleryImages.map((item, i) => (
+          <figure class="gallery-card reveal" style={`--d:${i * 0.07}s`}>
+            <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+            <figcaption>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   </section>

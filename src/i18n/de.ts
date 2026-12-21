@@ -138,6 +138,18 @@ export const de: Dictionary = {
     ],
     teamTitle: "Unser Team",
     teamText: "Hier stellen wir unsere Lehrkräfte und Mitarbeiter vor.",
+    gallery: {
+      label: "Galerie",
+      title: "Einblicke in das Leben an der Deutsch Sprachschule.",
+      intro: "Momente von unseren Veranstaltungen und Kursen.",
+      items: [
+        { alt: "Mitarbeiter der Deutsch Sprachschule erhält bei einer Universitätsmesse eine Auszeichnung", title: "Auf der Karrieremesse", text: "Unser Team nimmt an einer lokalen Karrieremesse teil und freut sich über eine besondere Anerkennung." },
+        { alt: "Das Team der Deutsch Sprachschule an seinem Informationsstand auf einer Messe", title: "Lernen Sie uns auf der Messe kennen", text: "Wir informieren Besucher über unsere Deutschkurse und Lernmöglichkeiten." },
+        { alt: "Junge Lernende zeigen vor der Schule ihre Projekte zum Deutschkurs", title: "Junge Lernende in Aktion", text: "Die Schülerinnen und Schüler präsentieren ihre Steckbriefprojekte auf Deutsch vor der Schule." },
+        { alt: "Kinder halten gemeinsam ihre Projekte aus dem Deutschkurs im Klassenzimmer", title: "Gemeinsam lernen", text: "Ein fröhlicher Moment, in dem junge Lernende ihre Arbeiten aus dem Unterricht zeigen." },
+        { alt: "Teilnehmerinnen eines Deutschkurses für Erwachsene halten ihre Zertifikate", title: "Erfolge im Kurs", text: "Wir feiern die Fortschritte und das Engagement unserer Deutschkursteilnehmerinnen." },
+      ],
+    },
   },
   contact: {
     label: "Kontakt",
