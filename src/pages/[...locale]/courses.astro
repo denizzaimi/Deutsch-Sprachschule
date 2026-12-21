@@ -1,0 +1,129 @@
+---
+export const prerender = false;
+
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { localeFromParam, getDictionary, localePath } from "../../i18n";
+import { listCourses, seatsLeft, isFull, type Course } from "../../lib/db";
+
+const locale = localeFromParam(Astro.params.locale);
+if (!locale) return Astro.rewrite("/404");
+const t = getDictionary(locale);
+
+let courses: Course[] = [];
+try {
+  courses = await listCourses({ onlyOpen: true });
+} catch (err) {
+  console.error("Could not load courses", err);
+}
+
+const kindOrder = Object.keys(t.courses.kinds) as Array<keyof typeof t.courses.kinds>;
+const usedKinds = kindOrder.filter((k) => courses.some((c) => c.kind === k));
+const levels = Object.entries(t.courses.levelDescriptions);
+---
+<Base locale={locale} path="courses" title={t.courses.label} description={t.courses.intro}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="label">{t.courses.label}</p>
+      <h1>{t.courses.title}</h1>
+      <p class="lead">{t.courses.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {courses.length === 0 ? (
+        <div class="reveal">
+          <p class="lead">{t.courses.empty}</p>
+          <a class="btn" href={localePath(locale, "contact")}>{t.courses.emptyCta} <span class="arrow">→</span></a>
+        </div>
+      ) : (
+        <>
+          {usedKinds.length > 1 && (
+            <div class="chips" role="group" aria-label={t.courses.label} id="course-filters">
+              <button class="chip" type="button" data-kind="all" aria-pressed="true">{t.courses.filterAll}</button>
+              {usedKinds.map((k) => (
+                <button class="chip" type="button" data-kind={k} aria-pressed="false">{t.courses.kinds[k].title}</button>
+              ))}
+            </div>
+          )}
+
+          <div class="grid grid--3" id="course-grid">
+            {courses.map((c, i) => {
+              const kind = t.courses.kinds[c.kind as keyof typeof t.courses.kinds];
+              const left = seatsLeft(c);
+              const full = isFull(c);
+              return (
+                <article class="course reveal" data-kind={c.kind} style={`--d:${(i % 3) * 0.07}s`}>
+                  <div class="course-top">
+                    <h3>{kind?.title ?? c.kind}</h3>
+                    <span class="level-badge" title={t.courses.level}>{c.level}</span>
+                  </div>
+                  <p class="course-desc">{kind?.text}</p>
+                  <dl>
+                    <dt>{t.courses.schedule}</dt>
+                    <dd>{c.schedule || t.courses.tbd}</dd>
+                    <dt>{t.courses.start}</dt>
+                    <dd>{c.start_date || t.courses.tbd}</dd>
+                    {c.price && (<>
+                      <dt>{t.courses.price}</dt>
+                      <dd>{c.price}</dd>
+                    </>)}
+                    {left !== null && (<>
+                      <dt>{t.courses.seats}</dt>
+                      <dd>
+                        {full ? <span class="pill pill--full">{t.courses.seatsFull}</span> : left <= 3 ? <span class="pill pill--warn">{left}</span> : left}
+                      </dd>
+                    </>)}
+                  </dl>
+                  <div class="course-foot">
+                    {full ? (
+                      <a class="btn btn--ghost" href={localePath(locale, "contact")}>{t.courses.emptyCta}</a>
+                    ) : (
+                      <a class="btn" href={`${localePath(locale, "register")}?course=${c.id}`}>{t.courses.registerCta} <span class="arrow">→</span></a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">{t.courses.levelsTitle}</p>
+        <p class="lead">{t.courses.levelsText}</p>
+      </div>
+      <div class="levels reveal">
+        {levels.map(([code, name]) => (
+          <div class="level"><b>{code}</b><span>{name}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+
+  <script is:inline>
+    (function () {
+      var wrap = document.getElementById("course-filters");
+      if (!wrap) return;
+      var cards = document.querySelectorAll("#course-grid .course");
+      wrap.addEventListener("click", function (e) {
+        var btn = e.target.closest(".chip");
+        if (!btn) return;
+        var kind = btn.getAttribute("data-kind");
+        wrap.querySelectorAll(".chip").forEach(function (c) {
+          c.setAttribute("aria-pressed", c === btn ? "true" : "false");
+        });
+        cards.forEach(function (card) {
+          card.style.display = kind === "all" || card.getAttribute("data-kind") === kind ? "" : "none";
+        });
+      });
+    })();
+  </script>
+</Base>

@@ -1,0 +1,42 @@
+---
+export const prerender = true;
+
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { staticLocaleParams, localeFromParam, getDictionary, localePath } from "../../i18n";
+
+export function getStaticPaths() {
+  return staticLocaleParams;
+}
+
+const locale = localeFromParam(Astro.params.locale)!;
+const t = getDictionary(locale);
+---
+<Base locale={locale} path="services" title={t.services.label} description={t.services.intro}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="label">{t.services.label}</p>
+      <h1>{t.services.title}</h1>
+      <p class="lead">{t.services.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="rows">
+        {t.services.items.map((s, i) => (
+          <div class="row reveal">
+            <span class="row-num">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+      <p style="margin-top:3rem" class="reveal">
+        <a class="btn" href={localePath(locale, "contact")}>{t.services.cta} <span class="arrow">→</span></a>
+      </p>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} />
+</Base>
