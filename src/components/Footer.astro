@@ -43,7 +43,7 @@ const links = [
       <div>
         <h4>{t.footer.getInTouch}</h4>
         <ul>
-          <li>{site.address}</li>
+          <li><a href={site.mapsUrl} target="_blank" rel="noopener">{site.address}, {site.city}</a></li>
           {site.phones.map((phone) => <li><a href={`tel:${phone.href}`}>{phone.number}</a></li>)}
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           {site.instagram && <li><a href={site.instagram} rel="noopener" target="_blank">Instagram</a></li>}

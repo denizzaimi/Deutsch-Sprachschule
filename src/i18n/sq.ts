@@ -157,7 +157,7 @@ export const sq: Dictionary = {
     phone: "Telefoni",
     email: "Emaili",
     hours: "Orari i punës",
-    hoursValue: "E hënë – e premte: 09:00 – 19:00\nE shtunë: 09:00 – 14:00",
+    hoursValue: "E hënë – e premte: 09:00 – 16:00",
     whatsapp: "Shkruaj në WhatsApp",
     registerHint: "Dëshiron t'i bashkohesh një kursi?",
   },

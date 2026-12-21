@@ -158,7 +158,7 @@ export const en = {
     phone: "Phone",
     email: "Email",
     hours: "Opening hours",
-    hoursValue: "Monday – Friday: 09:00 – 19:00\nSaturday: 09:00 – 14:00",
+    hoursValue: "Monday – Friday: 09:00 – 16:00",
     whatsapp: "Write on WhatsApp",
     registerHint: "Want to join a course?",
   },

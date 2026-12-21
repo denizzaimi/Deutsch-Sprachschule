@@ -157,7 +157,7 @@ export const de: Dictionary = {
     phone: "Telefon",
     email: "E-Mail",
     hours: "Öffnungszeiten",
-    hoursValue: "Montag – Freitag: 09:00 – 19:00\nSamstag: 09:00 – 14:00",
+    hoursValue: "Montag – Freitag: 09:00 – 16:00",
     whatsapp: "Per WhatsApp schreiben",
     registerHint: "Möchten Sie einem Kurs beitreten?",
   },

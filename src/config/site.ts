@@ -7,7 +7,8 @@ export const site = {
   city: "Tetovo",
   country: "North Macedonia",
   // PLACEHOLDER: replace with the real address, phone, email and links
-  address: "Street name and number, 1200 Tetovo",
+  address: "2X49+VR",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=2X49%2BVR%20Tetovo",
   phone: "078 212 489",
   phoneHref: "078212489",
   phones: [
@@ -19,7 +20,7 @@ export const site = {
   instagram: "",
   facebook: "",
   // Google Maps embed URL (Share > Embed a map > copy the src="..." value). Leave empty to hide the map.
-  mapEmbed: "",
+  mapEmbed: "https://www.google.com/maps?q=2X49%2BVR%20Tetovo&output=embed",
   // Public URL of the site after you buy the domain (used for canonical links)
   url: "https://deutsch-sprachschule.mk",
 };

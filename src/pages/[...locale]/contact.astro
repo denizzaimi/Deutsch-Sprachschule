@@ -26,7 +26,7 @@ const t = getDictionary(locale);
       <div class="info-list reveal">
         <div class="info-item">
           <h4>{t.contact.address}</h4>
-          <p>{site.address}<br />{site.city}, {site.country}</p>
+          <p><a href={site.mapsUrl} target="_blank" rel="noopener">{site.address}, {site.city}, {site.country}</a></p>
         </div>
         <div class="info-item">
           <h4>{t.contact.phone}</h4>

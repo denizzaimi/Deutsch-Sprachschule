@@ -156,7 +156,7 @@ export const mk: Dictionary = {
     phone: "Телефон",
     email: "Е-пошта",
     hours: "Работно време",
-    hoursValue: "Понеделник – петок: 09:00 – 19:00\nСабота: 09:00 – 14:00",
+    hoursValue: "Понеделник – петок: 09:00 – 16:00",
     whatsapp: "Пиши на WhatsApp",
     registerHint: "Сакате да се придружите на курс?",
   },
