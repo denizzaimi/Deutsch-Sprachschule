@@ -147,6 +147,12 @@ export const mk: Dictionary = {
         { alt: "Deca gi drzat svoite proekti od kursot po germanski vo ucilnica", title: "Ucime zaedno", text: "Vesel moment vo koj mladite ucenici gi spodeluvaat svoite raboti od casot." },
         { alt: "Ucesnicki na kurs po germanski za vozrasni gi drzat svoite sertifikati", title: "Uspeh na kursot", text: "Go slavimo napredokot i posvetenosta na nasite ucesnici." },
       ],
+      interview: {
+        alt: "Mendim Veliu sedi za vreme na intervju",
+        title: "Intervju so Mendim Veliu",
+        text: "Mendim Veliu, direktor na Deutsch Sprachschule, e intervjuiran vo programa za negovoto uciliste.",
+        link: "https://www.youtube.com/watch?v=e3I1Uv30bpE",
+      },
     },  },
   contact: {
     label: "Контакт",

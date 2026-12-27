@@ -147,6 +147,12 @@ export const de: Dictionary = {
         { alt: "Kinder halten gemeinsam ihre Projekte aus dem Deutschkurs im Klassenzimmer", title: "Gemeinsam lernen", text: "Ein fröhlicher Moment, in dem junge Lernende ihre Arbeiten aus dem Unterricht zeigen." },
         { alt: "Teilnehmerinnen eines Deutschkurses für Erwachsene halten ihre Zertifikate", title: "Erfolge im Kurs", text: "Wir feiern die Fortschritte und das Engagement unserer Deutschkursteilnehmerinnen." },
       ],
+      interview: {
+        alt: "Mendim Veliu sitzt während eines Interviews",
+        title: "Interview mit Mendim Veliu",
+        text: "Mendim Veliu, Leiter der Deutsch Sprachschule, wird in einem Programm über seine Schule interviewt.",
+        link: "https://www.youtube.com/watch?v=e3I1Uv30bpE",
+      },
     },
   },
   contact: {

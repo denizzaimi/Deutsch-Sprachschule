@@ -147,6 +147,12 @@ export const sq: Dictionary = {
         { alt: "Fëmijë mbajnë projektet e kursit të gjermanishtes në klasë", title: "Mësojmë së bashku", text: "Një çast i gëzueshëm ku nxënësit e rinj ndajnë punimet e krijuara në klasë." },
         { alt: "Pjesëmarrëse të kursit të gjermanishtes për të rritur mbajnë certifikatat", title: "Arritjet në kurs", text: "Festojmë përparimin dhe përkushtimin e pjesëmarrësve në kurset tona të gjermanishtes." },
       ],
+      interview: {
+        alt: "Mendim Veliu ulur gjatë një interviste",
+        title: "Intervistë me Mendim Veliu",
+        text: "Mendim Veliu, drejtor i Deutsch Sprachschule, intervistohet në një program për shkollën e tij.",
+        link: "https://www.youtube.com/watch?v=e3I1Uv30bpE",
+      },
     },
   },
   contact: {

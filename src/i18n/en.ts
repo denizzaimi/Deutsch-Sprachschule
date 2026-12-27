@@ -148,6 +148,12 @@ export const en = {
         { alt: "Children holding German course projects together in the classroom", title: "Learning together", text: "A cheerful group moment as young learners share the work they created in class." },
         { alt: "Adult German course participants holding their course certificates", title: "Course achievements", text: "Celebrating the progress and dedication of our German course participants." },
       ],
+      interview: {
+        alt: "Mendim Veliu seated during an interview",
+        title: "Interview with Mendim Veliu",
+        text: "Mendim Veliu, director of Deutsch Sprachschule, is interviewed in a program about his school.",
+        link: "https://www.youtube.com/watch?v=e3I1Uv30bpE",
+      },
     },
   },
   contact: {

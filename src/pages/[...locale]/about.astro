@@ -20,6 +20,14 @@ const galleryImages = [
   { src: "/images/gallery/kids-course-class.jpg", alt: t.about.gallery.items[3].alt, title: t.about.gallery.items[3].title, text: t.about.gallery.items[3].text },
   { src: "/images/gallery/course-certificates.jpg", alt: t.about.gallery.items[4].alt, title: t.about.gallery.items[4].title, text: t.about.gallery.items[4].text },
 ];
+
+const interview = {
+  src: "/images/gallery/mendim-veliu-interview.jpg",
+  alt: t.about.gallery.interview.alt,
+  title: t.about.gallery.interview.title,
+  text: t.about.gallery.interview.text,
+  link: t.about.gallery.interview.link,
+};
 ---
 <Base locale={locale} path="about" title={t.about.label} description={t.about.intro}>
   <section class="page-hero">
@@ -85,6 +93,13 @@ const galleryImages = [
             </figcaption>
           </figure>
         ))}
+        <figure class="gallery-card reveal" style="--d:.35s">
+          <img src={interview.src} alt={interview.alt} loading="lazy" decoding="async" />
+          <figcaption>
+            <h3><a href={interview.link} target="_blank" rel="noopener noreferrer">{interview.title}</a></h3>
+            <p>{interview.text}</p>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
